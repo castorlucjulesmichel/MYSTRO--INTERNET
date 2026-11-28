@@ -22,7 +22,7 @@ export default function AdminPage(){
  <div className="adminWelcome"><div><h2>Katalòg pwodwi entènèt</h2><p>Kreye epi jere plan kliyan yo ap kapab achte.</p></div><span className="adminRange">{items.length} plan anrejistre</span></div>
  <div className="adminPlanLayout"><form className="adminPanel adminPlanForm" onSubmit={submit}><div className="adminPanelHead"><div><b>{editing?"Modifye plan an":"Ajoute yon nouvo plan"}</b><small>Ranpli detay pwodwi a anba a</small></div><PackagePlus size={20}/></div>
  <div className="adminFormGrid">
- <label>Peyi *<input required value={form.country} onChange={e=>update("country",e.target.value)} placeholder="Egzanp: Haiti"/></label>
+ <label>Peyi *<select required value={form.country} onChange={e=>update("country",e.target.value)}><option value="">Chwazi peyi a</option><option value="Haiti">🇭🇹 Haiti</option><option value="United States">🇺🇸 United States</option><option value="France">🇫🇷 France</option><option value="Dominican Republic">🇩🇴 Dominican Republic</option><option value="Canada">🇨🇦 Canada</option><option value="Spain">🇪🇸 Spain</option></select></label>
  <label>Operatè / Rezo<input value={form.operator} onChange={e=>update("operator",e.target.value)} placeholder="Egzanp: Digicel, Natcom"/></label>
  <label>Kantite done (GB) *<input required type="number" min="0.1" step="0.1" value={form.gb} onChange={e=>update("gb",e.target.value)} placeholder="Egzanp: 5"/></label>
  <label>Pri *<input required type="number" min="0.01" step="0.01" value={form.price} onChange={e=>update("price",e.target.value)} placeholder="Egzanp: 9.99"/></label>
