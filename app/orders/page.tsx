@@ -1,0 +1,13 @@
+"use client";
+import Link from "next/link";
+import {useEffect,useState} from "react";
+import {Globe2,ArrowLeft,ShoppingBag,Clock3,PackageCheck} from "lucide-react";
+import BottomNav from "../components/BottomNav";
+const copy={
+ "Kreyòl":{title:"Acha mwen yo",sub:"Tout kòmann entènèt ou yo ap parèt isit la.",empty:"Ou poko fè okenn acha.",hint:"Lè ou chwazi yon plan epi pase kòmann, ou ap kapab swiv eta li isit la.",browse:"Gade plan yo",status:"Estati kòmann",pending:"An atant",history:"Istwa kòmann"},
+ "Français":{title:"Mes achats",sub:"Toutes vos commandes Internet apparaîtront ici.",empty:"Vous n’avez encore effectué aucun achat.",hint:"Après avoir choisi un forfait et passé commande, vous pourrez suivre son état ici.",browse:"Voir les forfaits",status:"État de la commande",pending:"En attente",history:"Historique des commandes"},
+ English:{title:"My orders",sub:"All your internet orders will appear here.",empty:"You have not placed an order yet.",hint:"After choosing a plan and placing an order, you can track its status here.",browse:"Browse plans",status:"Order status",pending:"Pending",history:"Order history"},
+ "Español":{title:"Mis compras",sub:"Todos tus pedidos de internet aparecerán aquí.",empty:"Todavía no has realizado ninguna compra.",hint:"Después de elegir un plan y realizar un pedido, podrás seguir su estado aquí.",browse:"Ver planes",status:"Estado del pedido",pending:"Pendiente",history:"Historial de pedidos"}
+};
+type Lang=keyof typeof copy;
+export default function OrdersPage(){const [lang,setLang]=useState<Lang>("Kreyòl");useEffect(()=>{const v=localStorage.getItem("mystro-language");if(v&&v in copy)setLang(v as Lang)},[]);const t=copy[lang];return <main className="customerPage"><header className="customerHeader"><Link className="brand" href="/"><span className="brandMark"><Globe2/></span><span><b>MYSTRO</b><strong>INTERNET</strong></span></Link><Link className="backLink" href="/"><ArrowLeft size={15}/> {lang==="Kreyòl"?"Retounen":lang==="Français"?"Retour":lang==="Español"?"Volver":"Back"}</Link></header><section className="customerContent"><div className="eyebrow dark">{t.history}</div><h1>{t.title}</h1><p className="mutedText">{t.sub}</p><div className="emptyState"><span className="emptyIcon"><ShoppingBag size={30}/></span><h2>{t.empty}</h2><p>{t.hint}</p><Link className="solidButton" href="/plans">{t.browse}</Link></div><div className="statusInfo"><Clock3 size={18}/><div><b>{t.status}: {t.pending}</b><small>{lang==="Kreyòl"?"Pa gen kòmann pou kounye a.":lang==="Français"?"Aucune commande pour le moment.":lang==="Español"?"No hay pedidos por ahora.":"No orders yet."}</small></div><PackageCheck size={20}/></div></section><BottomNav/></main>}
