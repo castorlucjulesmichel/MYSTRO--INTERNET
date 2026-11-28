@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import {useSearchParams} from "next/navigation";
 import BottomNav from "../components/BottomNav";
 import {useEffect,useMemo,useState} from "react";
 import {ArrowLeft,Globe2,Search,Wifi,Languages,ShoppingBag,CheckCircle2} from "lucide-react";
@@ -14,11 +13,9 @@ const labels={
 };
 const regions:Record<string,string>={"Kreyòl":"Tout peyi","Français":"Tous les pays",English:"All countries",Español:"Todos los países"};
 export default function PlansPage(){
- const searchParams=useSearchParams();
- const countryFromUrl=searchParams.get("country")||"";
- const [countryFilter,setCountryFilter]=useState(countryFromUrl);
+ const [countryFilter,setCountryFilter]=useState("");
  const [language,setLanguage]=useState<Lang>("Kreyòl");const [query,setQuery]=useState("");const [items,setItems]=useState<Plan[]>([]);const [chosen,setChosen]=useState<Plan|null>(null);
- useEffect(()=>{const read=()=>{try{const raw=localStorage.getItem("mystro-admin-plans");setItems(raw?JSON.parse(raw):[]);}catch{setItems([]);}};const syncLang=()=>{const v=localStorage.getItem("mystro-language");if(v&&v in labels)setLanguage(v as Lang);};read();syncLang();window.addEventListener("mystro-plans-updated",read);window.addEventListener("storage",read);window.addEventListener("mystro-language-change",syncLang);return()=>{window.removeEventListener("mystro-plans-updated",read);window.removeEventListener("storage",read);window.removeEventListener("mystro-language-change",syncLang);};},[]);
+ useEffect(()=>{const read=()=>{try{const raw=localStorage.getItem("mystro-admin-plans");setItems(raw?JSON.parse(raw):[]);}catch{setItems([]);}};setCountryFilter(new URLSearchParams(window.location.search).get("country")||"");const syncLang=()=>{const v=localStorage.getItem("mystro-language");if(v&&v in labels)setLanguage(v as Lang);};read();syncLang();window.addEventListener("mystro-plans-updated",read);window.addEventListener("storage",read);window.addEventListener("mystro-language-change",syncLang);return()=>{window.removeEventListener("mystro-plans-updated",read);window.removeEventListener("storage",read);window.removeEventListener("mystro-language-change",syncLang);};},[]);
  const t=labels[language];const active=useMemo(()=>items.filter(p=>p.active&&(!countryFilter||p.country.trim().toLowerCase()===countryFilter.trim().toLowerCase())&&(`${p.country} ${p.operator}`).toLowerCase().includes(query.toLowerCase())),[items,query,countryFilter]);
  const duration=(p:Plan)=>`${p.duration} ${p.durationUnit==="days"?t.days:p.durationUnit==="weeks"?t.weeks:t.months}`;
  const select=(p:Plan)=>{setChosen(p);localStorage.setItem("mystro-selected-plan",JSON.stringify(p));};
