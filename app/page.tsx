@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import BottomNav from "./components/BottomNav";
 import { ArrowRight, Globe2, Wifi, Smartphone, ShieldCheck, Search, ChevronDown, Menu, Zap, Languages, CreditCard, UserRound, MapPin, PackageCheck } from "lucide-react";
 
 const destinations = [
