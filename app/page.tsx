@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Globe2, Wifi, Smartphone, ShieldCheck, Search, ChevronDown, Menu, Zap, CircleHelp, Languages } from "lucide-react";
 
 const destinations = [
@@ -33,8 +34,8 @@ export default function Home() {
     <main>
       <header className="topbar">
         <a className="brand" href="#"><span className="brandMark"><Globe2 size={25}/></span><span><b>MYSTRO</b><strong>INTERNET</strong></span></a>
-        <nav className={mobileMenu ? "nav open" : "nav"}><a href="#destinations">{t.explore}</a><a href="#how">{t.how}</a><a href="#help">Support</a></nav>
-        <div className="headerActions"><Languages size={17}/><select aria-label="Language" value={language} onChange={e=>setLanguage(e.target.value as Language)}>{Object.keys(copy).map(l=><option key={l}>{l}</option>)}</select><button className="login" onClick={()=>alert("Customer sign-in will be enabled in the account phase.")}>Sign in</button></div>
+        <nav className={mobileMenu ? "nav open" : "nav"}><Link href="/plans">{t.explore}</Link><a href="#how">{t.how}</a><a href="#help">Support</a></nav>
+        <div className="headerActions"><Languages size={17}/><select aria-label="Language" value={language} onChange={e=>setLanguage(e.target.value as Language)}>{Object.keys(copy).map(l=><option key={l}>{l}</option>)}</select><Link className="login" href="/account">Sign in</Link></div>
         <button className="menuButton" aria-label="Open menu" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button>
       </header>
 
@@ -48,7 +49,7 @@ export default function Home() {
             <label>{t.destination}</label>
             <div className="searchRow"><Search size={20}/><input value={query} onChange={e=>{setQuery(e.target.value);setSelected("");}} placeholder={t.search}/><ChevronDown size={18}/></div>
             {query && <div className="suggestions">{filtered.map(d=><button key={d.name} onClick={()=>{setSelected(d.name);setQuery(d.name);}}><span>{d.flag}</span><span>{d.name}</span><small>{d.region}</small></button>)}{filtered.length===0&&<p>No matching destination in this demo.</p>}</div>}
-            <button className="primary" onClick={()=>document.getElementById("destinations")?.scrollIntoView({behavior:"smooth"})}>{t.explore}<ArrowRight size={18}/></button>
+            <Link className="primary" href="/plans">{t.explore}<ArrowRight size={18}/></Link>
           </div>
           <div className="trust"><span><ShieldCheck size={16}/> Secure checkout design</span><span><Globe2 size={16}/> Worldwide destination search</span></div>
         </div>
