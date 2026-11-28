@@ -20,6 +20,6 @@ const items=[
 export default function BottomNav(){
  const pathname=usePathname();
  const [lang,setLang]=useState<keyof typeof labels>("Kreyòl");
- useEffect(()=>{const saved=window.localStorage.getItem("mystro-language");if(saved&&saved in labels)setLang(saved as keyof typeof labels);},[]);
+ useEffect(()=>{const sync=()=>{const saved=window.localStorage.getItem("mystro-language");if(saved&&saved in labels)setLang(saved as keyof typeof labels);};sync();window.addEventListener("mystro-language-change",sync);window.addEventListener("storage",sync);return()=>{window.removeEventListener("mystro-language-change",sync);window.removeEventListener("storage",sync);};},[]);
  return <nav className="bottomNav" aria-label="Customer navigation">{items.map((item,i)=>{const Icon=item.icon;const active=i===0?(pathname==="/"||pathname.endsWith("/MYSTRO--INTERNET/")):pathname.includes(item.href);return <Link key={item.href} href={item.href} className={active?"bottomNavItem active":"bottomNavItem"} aria-current={active?"page":undefined}><Icon size={21} strokeWidth={1.9}/><span>{labels[lang][i]}</span></Link>;})}</nav>;
 }
