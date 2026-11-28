@@ -18,3 +18,6 @@ footer{background:#06172d;color:#b7c7d6;padding:35px max(8vw,28px);display:flex;
 @media(max-width:720px){.catalogGrid{grid-template-columns:1fr}.contentWrap{padding:30px 16px}.panel{padding:19px}}
 
 @media(max-width:560px){.innerHeader{flex-wrap:wrap;gap:12px;padding:13px 16px}.innerHeader>div{width:100%;justify-content:space-between!important;gap:8px!important}.innerHeader .brand{flex:1}.innerHeader select{max-width:105px}.backLink{white-space:nowrap;font-size:12px}}
+
+.destinationAction{border:0;background:none;color:#079b70;font-weight:800;font-size:12px;padding:8px 0;display:flex;align-items:center;gap:8px;width:max-content}
+.destinationAction:hover{color:#057a59}
