@@ -21,3 +21,5 @@ footer{background:#06172d;color:#b7c7d6;padding:35px max(8vw,28px);display:flex;
 
 .destinationAction{border:0;background:none;color:#079b70;font-weight:800;font-size:12px;padding:8px 0;display:flex;align-items:center;gap:8px;width:max-content}
 .destinationAction:hover{color:#057a59}
+
+.serviceGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.serviceCard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:205px;padding:19px;background:#fff;border:1px solid #e3ebef;border-radius:16px;transition:transform .2s,box-shadow .2s}.serviceCard:hover{transform:translateY(-3px);box-shadow:0 12px 28px #10243b12}.serviceIcon{width:43px;height:43px;border-radius:13px;background:#e6f8f1;color:#079b70;display:grid;place-items:center}.serviceCard b{font-size:14px;color:var(--navy)}.serviceCard small{font-size:11px;line-height:1.5;color:var(--muted);flex:1}.serviceCard strong{font-size:11px;color:#079b70;display:flex;align-items:center;gap:6px}@media(max-width:900px){.serviceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.serviceGrid{grid-template-columns:1fr}.serviceCard{min-height:0}}
