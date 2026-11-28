@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getSupabase } from "../lib/supabase";
+import "../auth.css";
 
 export default function LoginPage() {
   const router=useRouter();
