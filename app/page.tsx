@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Globe2, Wifi, Smartphone, ShieldCheck, Search, ChevronDown, Menu, Zap, Languages } from "lucide-react";
 
@@ -29,13 +29,14 @@ type Language = keyof typeof copy;
 export default function Home() {
  const [language,setLanguage]=useState<Language>("Kreyòl");
  const [query,setQuery]=useState(""); const [selected,setSelected]=useState(""); const [mobileMenu,setMobileMenu]=useState(false);
+ useEffect(()=>{const saved=window.localStorage.getItem("mystro-language");if(saved&&saved in copy)setLanguage(saved as Language);},[]);
  const t=copy[language];
  const filtered=useMemo(()=>destinations.filter(d=>d.name.toLowerCase().includes(query.toLowerCase())),[query]);
  return <main>
   <header className="topbar">
    <Link className="brand" href="/"><span className="brandMark"><Globe2 size={25}/></span><span><b>MYSTRO</b><strong>INTERNET</strong></span></Link>
    <nav className={mobileMenu?"nav open":"nav"}><Link href="/plans">{t.explore}</Link><a href="#how">{t.how}</a><a href="#help">{t.support}</a></nav>
-   <div className="headerActions"><Languages size={17}/><select aria-label="Language" value={language} onChange={e=>setLanguage(e.target.value as Language)}>{Object.keys(copy).map(l=><option key={l}>{l}</option>)}</select><Link className="login" href="/account">{t.signin}</Link></div>
+   <div className="headerActions"><Languages size={17}/><select aria-label="Language" value={language} onChange={e=>{const next=e.target.value as Language;setLanguage(next);window.localStorage.setItem("mystro-language",next);}}>{Object.keys(copy).map(l=><option key={l}>{l}</option>)}</select><Link className="login" href="/account">{t.signin}</Link></div>
    <button className="menuButton" aria-label="Open menu" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button>
   </header>
   <section className="hero"><div className="heroGlow"/><div className="heroContent"><div className="eyebrow"><span/> {t.tag}</div><h1>{t.title.split("\n").map((line,i)=><span key={i}>{line}<br/></span>)}</h1><p className="heroSub">{t.sub}</p><div className="searchPanel"><label>{t.destination}</label><div className="searchRow"><Search size={20}/><input value={query} onChange={e=>{setQuery(e.target.value);setSelected("");}} placeholder={t.search}/><ChevronDown size={18}/></div>{query&&<div className="suggestions">{filtered.map(d=><button key={d.name} onClick={()=>{setSelected(d.name);setQuery(d.name);}}><span>{d.flag}</span><span>{d.name}</span><small>{t.regions[d.region as keyof typeof t.regions]}</small></button>)}{filtered.length===0&&<p>{t.noMatch}</p>}</div>}<Link className="primary" href="/plans">{t.explore}<ArrowRight size={18}/></Link></div><div className="trust"><span><ShieldCheck size={16}/> {t.secure}</span><span><Globe2 size={16}/> {t.worldwide}</span></div></div><div className="heroVisual"><div className="orbit orbitOne"/><div className="orbit orbitTwo"/><div className="planet"><Globe2 size={112} strokeWidth={1.1}/></div><div className="floatCard"><span className="signal"><Wifi size={19}/></span><div><b>{t.stay}</b><small>{t.coverage}</small></div><Zap className="zap" size={20}/></div><div className="miniCard"><span>🌍</span><div><b>{t.global}</b><small>{t.explore}</small></div></div></div></section>
