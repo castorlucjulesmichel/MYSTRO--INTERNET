@@ -1,0 +1,15 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Globe2, ArrowLeft, ShieldCheck } from "lucide-react";
+
+export default function AccountPage(){
+  const [mode,setMode]=useState<"login"|"signup">("signup");
+  const [name,setName]=useState("");
+  const [email,setEmail]=useState("");
+  const [phone,setPhone]=useState("");
+  const [notice,setNotice]=useState("");
+  function submit(e:React.FormEvent){e.preventDefault();setNotice("This is a design preview. Secure account creation and sign-in will be enabled after the authentication backend is connected.");}
+  return <main className="pageShell"><header className="innerHeader"><Link className="brand" href="/"><span className="brandMark"><Globe2/></span><span><b>MYSTRO</b><strong>INTERNET</strong></span></Link><Link className="backLink" href="/"><ArrowLeft size={15} style={{verticalAlign:"middle"}}/> Back to home</Link></header><div className="contentWrap" style={{maxWidth:560}}><div className="panel"><div className="eyebrow dark">YOUR MYSTRO ACCOUNT</div><h1 style={{fontSize:32,margin:"12px 0 8px",color:"var(--navy)"}}>{mode==="signup"?"Create your account":"Welcome back"}</h1><p className="mutedText">Manage your data purchases, activation status and order history in one place.</p><div className="tabs" style={{margin:"22px 0"}}><button className={"tabButton "+(mode==="signup"?"active":"")} onClick={()=>{setMode("signup");setNotice("");}}>Create account</button><button className={"tabButton "+(mode==="login"?"active":"")} onClick={()=>{setMode("login");setNotice("");}}>Sign in</button></div><form className="formGrid" onSubmit={submit}>{mode==="signup"&&<label><span className="fieldLabel">Full name</span><input className="fieldInput" required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label>}<label><span className="fieldLabel">Email address</span><input className="fieldInput" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>{mode==="signup"&&<label><span className="fieldLabel">Phone number (with country code)</span><input className="fieldInput" required value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+509 ..."/></label>}<label><span className="fieldLabel">Password</span><input className="fieldInput" type="password" required minLength={8} placeholder="At least 8 characters"/></label><button className="solidButton" type="submit">{mode==="signup"?"Create account":"Sign in"}</button></form>{notice&&<p className="warningNote" role="status" style={{marginTop:16}}>{notice}</p>}<p className="mutedText" style={{marginTop:18,display:"flex",gap:8}}><ShieldCheck size={17}/> Your account will be protected with secure authentication when backend services are connected.</p></div></div></main>
+}
