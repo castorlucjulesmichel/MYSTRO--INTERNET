@@ -17,7 +17,7 @@ export default function RegisterPage() {
     if(!supabase){setMessage("Enskripsyon an poko aktive. Administratè a dwe konekte bazdone sekirize MYSTRO an.");return;}
     if(password.length<8){setMessage("Modpas la dwe gen omwen 8 karaktè.");return;}
     setBusy(true);
-    const {error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name.trim()},emailRedirectTo:window.location.origin+"/login"}});
+    const {error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name.trim()},emailRedirectTo:window.location.origin+"/MYSTRO--INTERNET/login/"}});
     setBusy(false);
     setMessage(error?error.message:"Kont ou kreye. Tcheke imel ou pou konfime adrès la anvan ou konekte.");
   }
