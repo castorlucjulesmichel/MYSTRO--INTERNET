@@ -1,0 +1,2 @@
+[functions.esim-catalog]
+verify_jwt = true
