@@ -68,7 +68,7 @@ export default function EsimPage() {
             {countries.map(c=><option key={c.code} value={c.code}>{c.flag} {c.name}</option>)}
           </select>
         </div>
-        <button className="solidButton" onClick={loadCatalog} disabled={loading} style={{marginTop:14,width:"100%",justifyContent:"center",opacity:loading?.65:1}}>
+        <button className="solidButton" onClick={loadCatalog} disabled={loading} style={{marginTop:14,width:"100%",justifyContent:"center",opacity:loading ? 0.65 : 1}}>
           {loading?<RefreshCw size={16} className="spin"/>:<Search size={16}/>} {loading?"Ap chèche plan yo...":"Chèche plan eSIM"}
         </button>
       </div>
@@ -80,7 +80,7 @@ export default function EsimPage() {
         <div className="catalogGrid">{filtered.map((p,i)=><article className="planCard customerPlanCard" key={p.packageCode||p.slug||i}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><span className="planTag">{textValue(p.location,selected?.name)}</span><span className="planTag">eSIM</span></div>
           <h2 style={{fontSize:21,margin:"16px 0 6px"}}>{textValue(p.name,"Plan done")}</h2>
-          <p className="mutedText" style={{margin:"0 0 10px"}}>{textValue(p.volume,"Done pa presize")} {typeof p.volume==="number"?"GB":""} · {textValue(p.duration,"Dire pa presize")} {textValue(p.durationUnit,"")}</p>
+          <p className="mutedText" style={{margin:"0 0 10px"}}>{textValue(p.volume,"Done pa presize")} · {textValue(p.duration,"Dire pa presize")} {textValue(p.durationUnit,"")}</p>
           <div className="planPrice">{textValue(p.retailPrice,p.price===undefined?"Pri pa disponib":p.price)} {textValue(p.currencyCode,"")}</div>
           <div className="customerPlanDetails"><span><Smartphone size={14}/> eSIM</span><span><ShieldCheck size={14}/> {textValue(p.speed,"Rezo selon founisè")}</span></div>
           {p.description&&<p className="mutedText customerPlanDescription">{p.description}</p>}
