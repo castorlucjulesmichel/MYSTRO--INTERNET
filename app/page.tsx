@@ -36,7 +36,7 @@ export default function Home() {
  return <main>
   <header className="topbar">
    <Link className="brand" href="/"><span className="brandMark"><Globe2 size={25}/></span><span><b>MYSTRO</b><strong>INTERNET</strong></span></Link>
-   <nav className={mobileMenu?"nav open":"nav"}><Link href="/plans">{t.explore}</Link><a href="#how">{t.how}</a><a href="#help">{t.support}</a><Link className="adminMenuLink" href="/admin" onClick={()=>setMobileMenu(false)}>⚙ Administrasyon</Link></nav>
+   <nav className={mobileMenu?"nav open":"nav"}><Link href="/plans">{t.explore}</Link><Link href="/esim">eSIM</Link><a href="#how">{t.how}</a><a href="#help">{t.support}</a><Link className="adminMenuLink" href="/admin" onClick={()=>setMobileMenu(false)}>⚙ Administrasyon</Link></nav>
    <div className="headerActions"><Languages size={17}/><select aria-label="Language" value={language} onChange={e=>{const next=e.target.value as Language;setLanguage(next);window.localStorage.setItem("mystro-language",next);window.dispatchEvent(new Event("mystro-language-change"));}}>{Object.keys(copy).map(l=><option key={l}>{l}</option>)}</select><Link className="login" href="/login">{t.signin}</Link></div>
    <button className="menuButton" type="button" aria-label="Ouvri meni an" aria-expanded={mobileMenu} onClick={()=>setMobileMenu(v=>!v)}><Menu/></button>
   </header>
