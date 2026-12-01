@@ -81,7 +81,7 @@ export default function EsimPage() {
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><span className="planTag">{textValue(p.location,selected?.name)}</span><span className="planTag">eSIM</span></div>
           <h2 style={{fontSize:21,margin:"16px 0 6px"}}>{textValue(p.name,"Plan done")}</h2>
           <p className="mutedText" style={{margin:"0 0 10px"}}>{textValue(p.volume,"Done pa presize")} · {textValue(p.duration,"Dire pa presize")} {textValue(p.durationUnit,"")}</p>
-          <div className="planPrice">{textValue(p.retailPrice,p.price===undefined?"Pri pa disponib":p.price)} {textValue(p.currencyCode,"")}</div>
+          <div className="planPrice">{textValue(p.retailPrice,p.price===undefined?"Pri pa disponib":String(p.price))} {textValue(p.currencyCode,"")}</div>
           <div className="customerPlanDetails"><span><Smartphone size={14}/> eSIM</span><span><ShieldCheck size={14}/> {textValue(p.speed,"Rezo selon founisè")}</span></div>
           {p.description&&<p className="mutedText customerPlanDescription">{p.description}</p>}
           <p className="mutedText" style={{fontSize:11}}>Kòmann ak aktivasyon ap aktive apre koneksyon API kòmann lan ak peman an.</p>
